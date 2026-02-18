@@ -1,0 +1,9 @@
+/* 管理端样式 */
+:root {
+  --color-primary: 59 130 246;
+  --color-secondary: 99 102 241;
+  --color-accent: 168 85 247;
+  --color-background: 15 23 42;
+  --color-surface: 30 41 59;
+  --color-text: 248 250 252;
+}

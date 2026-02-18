@@ -1,0 +1,136 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "windows"]
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 用户表
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  username      String         @unique
+  passwordHash  String
+  avatar        String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  
+  entities      Entity[]
+  interventions Intervention[]
+  
+  @@map("users")
+}
+
+// 生命体表
+model Entity {
+  id            String   @id @default(cuid())
+  userId        String
+  name          String
+  avatar        String?
+  prototype     String   // EntityPrototype enum
+  personality   Json     // PersonalityParams
+  goals         Json     // Goal[]
+  status        String   @default("active") // EntityStatus enum
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  events        Event[]
+  relationships Relationship[] @relation("EntityRelationships")
+  targetRels    Relationship[] @relation("TargetRelationships")
+  memories      Memory[]
+  interventions Intervention[]
+  
+  @@index([userId])
+  @@index([status])
+  @@map("entities")
+}
+
+// 事件表
+model Event {
+  id           String   @id @default(cuid())
+  entityId     String
+  type         String   // EventType enum
+  title        String
+  description  String   @db.Text
+  participants Json     // string[]
+  impact       Json     // EventImpact
+  timestamp    DateTime @default(now())
+  virtualTime  DateTime
+  metadata     Json?
+  
+  entity       Entity   @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  
+  @@index([entityId])
+  @@index([timestamp])
+  @@index([virtualTime])
+  @@map("events")
+}
+
+// 关系表
+model Relationship {
+  id        String   @id @default(cuid())
+  entityId  String
+  targetId  String
+  type      String   // RelationType enum
+  strength  Int      @default(50) // 0-100
+  history   Json     // RelationshipEvent[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  entity    Entity   @relation("EntityRelationships", fields: [entityId], references: [id], onDelete: Cascade)
+  target    Entity   @relation("TargetRelationships", fields: [targetId], references: [id], onDelete: Cascade)
+  
+  @@unique([entityId, targetId])
+  @@index([entityId])
+  @@index([targetId])
+  @@map("relationships")
+}
+
+// 记忆表
+model Memory {
+  id                String   @id @default(cuid())
+  entityId          String
+  type              String   // MemoryType enum
+  content           String   @db.Text
+  importance        Int      // 0-100
+  emotionalValence  Int      // -100 to 100
+  timestamp         DateTime @default(now())
+  virtualTime       DateTime
+  metadata          Json?
+  
+  entity            Entity   @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  
+  @@index([entityId])
+  @@index([type])
+  @@index([importance])
+  @@index([timestamp])
+  @@map("memories")
+}
+
+// 用户干预表
+model Intervention {
+  id        String   @id @default(cuid())
+  userId    String
+  entityId  String
+  type      String   // InterventionType enum
+  content   String   @db.Text
+  cost      Int      @default(1)
+  timestamp DateTime @default(now())
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  entity    Entity   @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([entityId])
+  @@index([timestamp])
+  @@map("interventions")
+}
+

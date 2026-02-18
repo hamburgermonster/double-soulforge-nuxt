@@ -1,0 +1,9 @@
+/* 用户端样式 */
+:root {
+  --color-primary: 168 85 247;
+  --color-secondary: 139 92 246;
+  --color-accent: 236 72 153;
+  --color-background: 15 23 42;
+  --color-surface: 30 41 59;
+  --color-text: 248 250 252;
+}

@@ -1,0 +1,61 @@
+services:
+  # PostgreSQL 数据库
+  postgres:
+    image: postgres:16-alpine
+    container_name: soulforge-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: soulforge
+      POSTGRES_PASSWORD: soulforge_dev_password
+      POSTGRES_DB: soulforge
+    ports:
+      - "54320:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U soulforge"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis 缓存和队列
+  redis:
+    image: redis:7-alpine
+    container_name: soulforge-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass soulforge_redis_password
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # BullMQ Board (队列监控面板)
+  bullboard:
+    image: deadly0/bull-board:latest
+    container_name: soulforge-bullboard
+    restart: unless-stopped
+    ports:
+      - "3002:3000"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: soulforge_redis_password
+      BULL_PREFIX: bull
+    depends_on:
+      - redis
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  default:
+    name: soulforge-network
+

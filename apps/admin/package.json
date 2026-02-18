@@ -1,0 +1,23 @@
+{
+  "name": "admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev --port 3001",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxt/ui": "^4.4.0",
+    "@pinia/nuxt": "^0.7.0",
+    "nuxt": "^4.3.1",
+    "pinia": "^2.3.0",
+    "vue": "^3.5.28",
+    "vue-router": "^4.6.4",
+    "shared-types": "workspace:*",
+    "shared-utils": "workspace:*"
+  }
+}
