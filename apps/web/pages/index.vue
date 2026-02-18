@@ -2,27 +2,20 @@
   <div class="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950">
     <div class="container mx-auto px-4 py-16">
       <div class="text-center mb-12">
-        <h1 class="text-6xl font-bold gradient-text mb-6">Double Soulforge</h1>
-        <p class="text-2xl text-purple-200 mb-8">培育你的虚拟生命体，见证它在虚拟社区中的成长</p>
-
+        <h1 class="text-6xl font-bold gradient-text mb-6">
+          Double Soulforge
+        </h1>
+        <p class="text-2xl text-purple-200 mb-8">
+          培育你的虚拟生命体，见证它在虚拟社区中的成长
+        </p>
+        
         <div class="flex flex-wrap justify-center gap-4">
           <NuxtLink
             to="/entity/create"
             class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all shadow-lg hover:shadow-xl text-lg font-semibold"
           >
-            <svg
-              class="w-6 h-6 mr-2 flex-shrink-0"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M12 4v16m8-8H4"
-              />
+            <svg class="w-6 h-6 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
             </svg>
             创建生命体
           </NuxtLink>
@@ -32,13 +25,19 @@
           >
             🌐 社区观察镜
           </NuxtLink>
+          <NuxtLink
+            to="/report"
+            class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-lg hover:from-green-600 hover:to-emerald-600 transition-all shadow-lg hover:shadow-xl text-lg font-semibold"
+          >
+            📊 汇报中心
+          </NuxtLink>
         </div>
       </div>
 
       <!-- 生命体列表 -->
       <div v-if="entities.length > 0" class="max-w-6xl mx-auto">
         <h2 class="text-2xl font-bold text-white mb-6">我的生命体</h2>
-
+        
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <NuxtLink
             v-for="entity in entities"
@@ -47,9 +46,7 @@
             class="glass-card p-6 hover:scale-105 transition-all cursor-pointer"
           >
             <div class="flex items-center space-x-4 mb-4">
-              <div
-                class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-2xl"
-              >
+              <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-2xl">
                 {{ getPrototypeIcon(entity.prototype) }}
               </div>
               <div>
@@ -57,7 +54,7 @@
                 <p class="text-slate-400 text-sm">{{ getPrototypeLabel(entity.prototype) }}</p>
               </div>
             </div>
-
+            
             <div class="flex items-center justify-between text-sm">
               <span class="text-slate-400">状态</span>
               <span class="text-green-400">{{ getStatusLabel(entity.status) }}</span>
@@ -71,7 +68,7 @@
         <div class="text-6xl mb-4">🌱</div>
         <h2 class="text-2xl font-bold text-white mb-4">还没有生命体</h2>
         <p class="text-slate-400 mb-8">创建你的第一个虚拟生命体，开始培育之旅</p>
-
+        
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-purple-500/10 rounded-lg p-4 border border-purple-500/20">
             <h3 class="text-white font-semibold mb-2">培育箱</h3>
@@ -84,10 +81,13 @@
             <h3 class="text-white font-semibold mb-2">社区观察镜</h3>
             <p class="text-pink-200 text-sm">观察虚拟社区互动</p>
           </NuxtLink>
-          <div class="bg-blue-500/10 rounded-lg p-4 border border-blue-500/20">
+          <NuxtLink
+            to="/report"
+            class="bg-blue-500/10 rounded-lg p-4 border border-blue-500/20 hover:bg-blue-500/20 transition-all cursor-pointer"
+          >
             <h3 class="text-white font-semibold mb-2">汇报中心</h3>
             <p class="text-blue-200 text-sm">查看成长报告</p>
-          </div>
+          </NuxtLink>
         </div>
       </div>
     </div>
@@ -115,14 +115,11 @@ onMounted(async () => {
 })
 
 // 监听路由变化，从创建页面返回时刷新列表
-watch(
-  () => route.path,
-  async newPath => {
-    if (newPath === '/' && entities.value.length === 0) {
-      await loadEntities()
-    }
+watch(() => route.path, async (newPath) => {
+  if (newPath === '/' && entities.value.length === 0) {
+    await loadEntities()
   }
-)
+})
 
 function getPrototypeIcon(prototype: string) {
   const icons: Record<string, string> = {

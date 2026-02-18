@@ -1,3 +1,5 @@
+import process from 'node:process'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -26,6 +28,24 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: '培育你的虚拟生命体，见证它在虚拟社区中的成长' }
       ]
+    }
+  },
+
+  // Nitro 配置
+  nitro: {
+    // 开发环境禁用 CSP 以避免问题
+    experimental: {
+      websocket: true
+    }
+  },
+
+  // 开发环境配置
+  vite: {
+    server: {
+      hmr: {
+        protocol: 'ws',
+        host: 'localhost'
+      }
     }
   },
 

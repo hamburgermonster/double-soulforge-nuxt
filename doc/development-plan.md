@@ -470,7 +470,7 @@ packages/shared-types/
 
 ---
 
-### Phase 6: BFF 层和 API (Week 16-17)
+### Phase 6: BFF 层和 API (Week 16-17) ✅ 已完成
 
 **目标**: 完善 API 接口和实时通信
 
@@ -478,35 +478,40 @@ packages/shared-types/
 
 **任务**:
 
-- [ ] `/api/entity/*` - 生命体 CRUD
-- [ ] `/api/community/*` - 社区查询
-- [ ] `/api/report/*` - 汇报生成
-- [ ] `/api/intervention/*` - 用户干预
-- [ ] API 文档生成
+- [x] `/api/entity/*` - 生命体 CRUD
+- [x] `/api/community/*` - 社区查询
+- [x] `/api/report/*` - 汇报生成
+- [x] `/api/intervention/*` - 用户干预
+- [x] API 文档生成
 
 #### 6.2 WebSocket 实时推送
 
 **任务**:
 
-- [ ] WebSocket 服务器
-- [ ] 事件订阅系统
-- [ ] 心跳机制
-- [ ] 断线重连
+- [x] WebSocket 服务器
+- [x] 事件订阅系统
+- [x] 心跳机制
+- [x] 断线重连
 
 #### 6.3 中间件和鉴权
 
 **任务**:
 
-- [ ] JWT 认证
-- [ ] 权限控制
-- [ ] 请求限流
-- [ ] 日志记录
+- [x] JWT 认证
+- [x] 权限控制
+- [x] 请求限流
+- [x] 日志记录
 
 **交付物**:
 
-- 完整 API 接口
-- WebSocket 实时通信
-- 认证授权系统
+- ✅ 完整 API 接口（20+ 路由）
+- ✅ WebSocket 实时通信系统
+- ✅ JWT 认证授权系统
+- ✅ 请求限流中间件
+- ✅ 日志记录中间件
+- ✅ API 文档
+
+**完成报告**: [Phase 6 完成报告](./phase-6-completion-report.md)
 
 ---
 
@@ -600,8 +605,8 @@ packages/shared-types/
 | Week 7  | 核心引擎完成 | 时间推进 + Agent 运行时  | 🔄 进行中 |
 | Week 10 | 培育箱 MVP   | 生命体创建和管理         | ✅ 已完成 |
 | Week 13 | 社区功能完成 | 观察镜 + 社交图谱        | ✅ 已完成 |
-| Week 15 | 汇报系统完成 | 日报周报 + 回忆录        | ⏳ 待开始 |
-| Week 17 | API 完整     | 全部接口 + WebSocket     | ⏳ 待开始 |
+| Week 15 | 汇报系统完成 | 日报周报 + 回忆录        | ✅ 已完成 |
+| Week 17 | API 完整     | 全部接口 + WebSocket     | ✅ 已完成 |
 | Week 19 | 管理端完成   | 监控 + 审核 + 配置       | ⏳ 待开始 |
 | Week 22 | 生产就绪     | 完整系统上线             | ⏳ 待开始 |
 
@@ -667,10 +672,17 @@ chore: 构建/工具
 ## 📚 相关文档
 
 - [Phase 0 完成报告](./phase-0-completion-report.md)
+- [Phase 1 完成报告](./phase-1-completion-report.md)
+- [Phase 2 完成报告](./phase-2-completion-report.md)
+- [Phase 3 完成报告](./phase-3-completion-report.md)
+- [Phase 4 完成报告](./phase-4-completion-report.md)
+- [Phase 5 完成报告](./phase-5-completion-report.md)
+- [Phase 6 完成报告](./phase-6-completion-report.md)
+- [API 文档](./api-documentation.md)
 - [环境配置指南](./environment-setup-guide.md)
 - [README.md](../README.md)
 
 ---
 
 **文档维护**: 每个 Phase 完成后更新  
-**最后更新**: 2026年2月16日
+**最后更新**: 2026年2月18日
