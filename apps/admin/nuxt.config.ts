@@ -31,7 +31,17 @@ export default defineNuxtConfig({
 
     // 公开环境变量
     public: {
-      apiBase: process.env.NUXT_PUBLIC_API_BASE || '/api'
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:3000'
+    }
+  },
+
+  // 配置 Nitro 代理，将 /api 请求转发到主应用
+  nitro: {
+    devProxy: {
+      '/api': {
+        target: 'http://localhost:3000/api',
+        changeOrigin: true
+      }
     }
   }
 })
